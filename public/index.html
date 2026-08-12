@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11130f" />
+    <meta name="description" content="Moon Courier Crisis — симулятор лунной логистики" />
+    <title>Moon Courier Crisis · Control Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Moon Courier Crisis">
+        <span class="brand-mark"><span></span></span>
+        <span><strong>MOON COURIER</strong><small>CRISIS CONTROL</small></span>
+      </a>
+      <div class="shift-status">
+        <span class="live-dot"></span>
+        <span id="game-status">ЗАГРУЗКА СМЕНЫ</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Отключить звук">◖</button>
+        <button class="ghost-button" id="reset-button" type="button">Новая смена</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="dashboard-head">
+        <div>
+          <p class="eyebrow">LUNAR LOGISTICS / SECTOR 04</p>
+          <h1>Доброй ночи, диспетчер.</h1>
+          <p class="lede">Доставьте критические грузы и удержите рейтинг базы. Луна ошибок не прощает.</p>
+        </div>
+        <div class="metrics" aria-label="Показатели базы">
+          <article><span>Баланс</span><strong id="credits">—</strong><small>лунных кредитов</small></article>
+          <article><span>Рейтинг базы</span><strong id="rating">—</strong><div class="metric-bar"><i id="rating-bar"></i></div></article>
+          <article><span>Очки смены</span><strong id="score">—</strong><small>позиция: <b>TOP 12%</b></small></article>
+        </div>
+      </section>
+
+      <section class="control-grid">
+        <article class="map-card panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">LIVE NAVIGATION</p>
+              <h2>Оперативная карта</h2>
+            </div>
+            <div class="map-key"><span><i class="low"></i>низкий риск</span><span><i class="high"></i>высокий</span></div>
+          </div>
+          <div class="moon-map" id="moon-map" aria-label="Карта заказов на Луне">
+            <div class="orbital-line line-a"></div>
+            <div class="orbital-line line-b"></div>
+            <div class="base-node"><span class="base-pulse"></span><i>⌂</i><b>BASE<br/>SELENE</b></div>
+            <div class="coordinates top">N 89° 54'</div>
+            <div class="coordinates bottom">S 12° 08'</div>
+            <svg class="route-layer" id="route-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path id="active-route" d="" />
+            </svg>
+            <div id="map-orders"></div>
+            <div class="map-scale"><i></i><span>25 KM</span></div>
+          </div>
+          <footer class="map-footer">
+            <span><i class="signal"></i> Спутниковая сетка: стабильна</span>
+            <span id="available-count">— заявок доступно</span>
+          </footer>
+        </article>
+
+        <aside class="mission-card panel" aria-label="Планирование миссии">
+          <div class="panel-head compact">
+            <div>
+              <p class="eyebrow">MISSION BUILDER</p>
+              <h2>Маршрут доставки</h2>
+            </div>
+            <span class="step-indicator">01 / 02</span>
+          </div>
+
+          <div class="mission-empty" id="mission-empty">
+            <div class="radar-icon"><i></i><span>+</span></div>
+            <h3>Выберите точку на карте</h3>
+            <p>Нажмите на маркер заказа, чтобы рассчитать маршрут, расход энергии и риск.</p>
+          </div>
+
+          <div class="mission-content hidden" id="mission-content">
+            <div class="selected-order">
+              <div class="order-code" id="order-code">MC-000</div>
+              <span class="tag" id="order-risk">—</span>
+              <h3 id="order-destination">—</h3>
+              <p id="order-cargo">—</p>
+              <dl>
+                <div><dt>Груз</dt><dd id="order-weight">—</dd></div>
+                <div><dt>Награда</dt><dd id="order-reward">—</dd></div>
+                <div><dt>Дистанция</dt><dd id="order-distance">—</dd></div>
+              </dl>
+            </div>
+
+            <div class="section-label"><span>Выберите ровер</span><small>сравнение в реальном времени</small></div>
+            <div class="rover-options" id="rover-options"></div>
+
+            <div class="analysis-box" id="analysis-box">
+              <div class="analysis-grid">
+                <div><span>Энергия</span><strong id="energy-required">—</strong></div>
+                <div><span>В пути</span><strong id="duration">—</strong></div>
+                <div><span>Риск</span><strong id="mission-risk">—</strong></div>
+              </div>
+              <div class="blockers" id="blockers"></div>
+            </div>
+
+            <div class="energy-recovery hidden" id="energy-recovery">
+              <div>
+                <span>ЭНЕРГОСЕРВИС</span>
+                <strong id="recovery-projection">—</strong>
+                <p>Обслуживание стоит 90 ₡ и переводит базу на следующие лунные сутки.</p>
+              </div>
+              <button id="recover-energy" type="button">ЗАВЕРШИТЬ СУТКИ · +34%</button>
+            </div>
+
+            <button class="launch-button" id="launch-button" type="button" disabled>
+              <span>ЗАПУСТИТЬ ДОСТАВКУ</span><i>→</i>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel orders-panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">INCOMING QUEUE</p><h2>Активные заказы</h2></div>
+            <span class="count-badge" id="orders-badge">0</span>
+          </div>
+          <div class="order-list" id="order-list"></div>
+        </article>
+
+        <article class="panel fleet-panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">FLEET TELEMETRY</p><h2>Парк роверов</h2></div>
+            <span class="all-systems">● ONLINE</span>
+          </div>
+          <div class="fleet-list" id="fleet-list"></div>
+        </article>
+
+        <article class="panel log-panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">BASE FEED</p><h2>Журнал событий</h2></div>
+            <button class="next-day" id="next-day" type="button">Завершить сутки →</button>
+          </div>
+          <div class="event-list" id="event-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <div class="mission-overlay hidden" id="mission-overlay" aria-hidden="true">
+      <div class="launch-sequence">
+        <span class="spinner"></span><p>СИНХРОНИЗАЦИЯ МАРШРУТА</p><b id="launch-progress">00%</b>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

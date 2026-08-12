@@ -1,0 +1,16 @@
+{
+  "name": "moon-courier-crisis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A full-stack lunar logistics game built as a hiring assignment.",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check public/app.js && node --test"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

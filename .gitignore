@@ -1,0 +1,6 @@
+data/*.sqlite
+data/*.sqlite-*
+.DS_Store
+node_modules/
+coverage/
+tmp/
