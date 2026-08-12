@@ -48,12 +48,6 @@ node --watch src/server.js
 
 Команды `npm start`, `npm test` и `npm run dev` также доступны, если Node.js установлен вместе с npm. Никаких пакетов через `npm install` устанавливать не требуется.
 
-В среде Codex Desktop, где `node` не добавлен в `PATH`, сервер можно запустить встроенным runtime:
-
-```bash
-/Users/ev13/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node src/server.js
-```
-
 SQLite-файл создаётся автоматически в `data/moon-courier.sqlite`. Кнопка «Новая смена» восстанавливает исходный сценарий.
 
 ## Основной сценарий
